@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#11131b">
+  <meta name="description" content="Лучик — мобильный мессенджер">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Лучик Mobile</title>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <section id="setup" class="setup-screen">
+    <div class="brand">☀</div>
+    <h1>Лучик</h1>
+    <p>Подключение к серверу мессенджера</p>
+    <form id="setupForm" class="panel setup-form">
+      <label for="apiUrl">Адрес API-сервера</label>
+      <input id="apiUrl" type="url" placeholder="https://chat.example.com/api" required>
+      <small>Укажи адрес своего сервера, заканчивающийся на <b>/api</b>.</small>
+      <button class="primary" type="submit">Подключиться</button>
+      <button id="editServer" class="text-button" type="button">Изменить адрес сервера</button>
+    </form>
+    <p class="hint">Для работы с телефона сервер должен быть доступен по сети. localhost здесь не подходит.</p>
+  </section>
+
+  <section id="auth" class="screen hidden">
+    <div class="auth-wrap">
+      <div class="brand">☀</div>
+      <h1>Лучик</h1>
+      <p class="sub">Тёплое место для общения</p>
+      <div class="panel auth-panel">
+        <div class="tabs">
+          <button class="tab active" data-mode="login">Войти</button>
+          <button class="tab" data-mode="register">Регистрация</button>
+        </div>
+        <form id="authForm">
+          <label id="nameField" class="hidden">Имя
+            <input id="username" minlength="2" placeholder="Как вас зовут?">
+          </label>
+          <label>Электронная почта
+            <input id="email" type="email" autocomplete="email" required placeholder="name@example.com">
+          </label>
+          <label>Пароль
+            <input id="password" type="password" minlength="8" autocomplete="current-password" required placeholder="Минимум 8 символов">
+          </label>
+          <button id="authSubmit" class="primary full" type="submit">Войти в Лучик</button>
+        </form>
+        <button id="changeServer" class="text-button" type="button">Настроить сервер</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="app" class="app hidden">
+    <header class="topbar">
+      <div><div class="eyebrow" id="eyebrow">ОБЩЕНИЕ</div><h2 id="pageTitle">Сообщения</h2></div>
+      <div class="top-actions">
+        <button id="themeBtn" class="round-btn" aria-label="Сменить тему">◐</button>
+        <button id="newBtn" class="primary compact">＋</button>
+      </div>
+    </header>
+    <main id="content" class="content"></main>
+    <nav class="bottom-nav">
+      <button data-page="chats" class="nav active"><span>▣</span><small>Чаты</small></button>
+      <button data-page="friends" class="nav"><span>♙</span><small>Друзья</small></button>
+      <button data-page="groups" class="nav"><span>◉</span><small>Группы</small></button>
+      <button data-page="channels" class="nav"><span>▤</span><small>Каналы</small></button>
+      <button data-page="profile" class="nav"><span>☻</span><small>Профиль</small></button>
+    </nav>
+  </section>
+
+  <div id="modalLayer" class="modal-layer hidden"><div id="modal" class="modal"></div></div>
+  <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

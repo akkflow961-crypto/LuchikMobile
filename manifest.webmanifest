@@ -1,0 +1,10 @@
+{
+  "name": "Лучик Mobile",
+  "short_name": "Лучик",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#11131b",
+  "theme_color": "#11131b",
+  "description": "Мобильная версия мессенджера Лучик",
+  "icons": []
+}
